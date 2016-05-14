@@ -12,7 +12,7 @@ Same as *Where* in LINQ to Objects.
 * where(bool predicate(T, int))  
     *predicate* can take index as 2nd argument.
 
-* where(bool predicate(T, int, Args\*), Args\*)  
+* where(bool predicate(T, int, args\*), args\*)  
     All arguments are passed to *predicate*.
 
 ## distinct
@@ -24,13 +24,13 @@ Same as *Distinct* in LINQ to Objects.
     Enumerable.from([1,1,2,2.0,3]).distinct(); // => [1,2,2.0,3]
     ```
 
-* distinct(string keySelector(T))  
+* distinct(String keySelector(T))  
     *keySelector* is called with each element and returns string which is used to compare elements.  
     ```javascript
     Enumerable.from(1,1,2,2.0,3).distinct("(string)_"); // => [1,2,3]
     ```
 
-* distinct(T2 keySelector(T, Args\*), Args\*)  
+* distinct(String keySelector(T, args\*), args\*)  
     All arguments are passed to *keySelector*.
 
 ## skip
@@ -55,7 +55,7 @@ Same as *SkipWhile* in LINQ to Objects.
 * skipWhile(bool predicate(T, int))  
     *predicate* can take index as 2nd argument.
 
-* skipWhile(bool predicate(T, int, Args\*), Args\*)  
+* skipWhile(bool predicate(T, int, args\*), args\*)  
     All arguments are passed to *predicate*.
 
 ## take
@@ -80,7 +80,7 @@ Same as *TakeWhile* in LINQ to Objects.
 * takeWhile(bool predicate(T, int))  
     *predicate* can take index as 2nd argument.
 
-* takeWhile(bool predicate(T, int, Args\*), Args\*)  
+* takeWhile(bool predicate(T, int, args\*), args\*)  
     All arguments are passed to *predicate*.
 
 # Projection Queries
@@ -97,23 +97,23 @@ Same as *Select* in LINQ to Objects.
 * select(T2 selector(T, int))  
     *selector* can take index as 2nd argument.
 
-* select(T2 selector(T, int, Args\*), Args\*)  
+* select(T2 selector(T, int, args\*), args\*)  
     All arguments are passed to *selector*.
 
 ## selectMany
 Same as *SelectMany* in LINQ to Objects.
 
-* selectMany(T2\[\] collectionSelector(T))  
+* selectMany(TCollection\[\] collectionSelector(T))  
     Flatten each sequences which *collectionSelector* returns.  
     *collectionSelector* is called with each element and returns sequence which will be flattened.  
     ```javascript
     Enumerable.from([[10,20,30], [1,2]]).selectMany("_"); // => [10, 20, 30, 1, 2]
     ```
 
-* selectMany(T2\[\] collectionSelector(T, int))  
+* selectMany(TCollection\[\] collectionSelector(T, int))  
     *collectionSelector* can take index as 2nd argument.
 
-* selectMany(T2\[\] collectionSelector(T), T3 resultSelector(T, T2))  
+* selectMany(TCollection\[\] collectionSelector(T), TResult resultSelector(T, TCollection))  
     *resultSelector* is called with each element of the sequence which *collectionSelector* returns.  
     Its 1st argument is the same as *collectionSelector*'s argument and 2nd argument is each element.  
     ```javascript
@@ -124,50 +124,82 @@ Same as *SelectMany* in LINQ to Objects.
     // => ["a:1", "a:2", "b:10", "b:20", "b:30"]
     ```
 
-* selectMany(T2\[\] collectionSelector(T, int), T3 resultSelector(T, T2))  
+* selectMany(TCollection\[\] collectionSelector(T, int), TResult resultSelector(T, TCollection))  
     *collectionSelector* can take index as 2nd argument.
 
-* selectMany(T2\[\] collectionSelector(T, int, Args\*), T3 resultSelector(T, T2, Args\*), Args\*)  
+* selectMany(TCollection\[\] collectionSelector(T, int, args\*), TResult resultSelector(T, TCollection, args\*), args\*)  
     All arguments are passed to *collectionSelector* and *resultSelector*.
 
 ## scan
 Same as *Scan* in Interactive Extensions.
 
 * scan(T accumulator(T, T))  
-    *accumulator* is called with accumulated value and each element and returns new accumulated value.  
+    Accumulate values in sequence while returning processing values.
+    *accumulator* is called with accumulated value and each element and returns next accumulated value.  
     The first element of sequence is used as initial accumulated value.  
     ```javascript
     Enumerable.from("abcd").scan("_ + _2"); // => ["ab", "abc", "abcd"]
     ```
 
-* scan(T accumulator(T, T, Args\*), Args\*)  
+* scan(T accumulator(T, T, args\*), args\*)  
     All arguments are passed to *accumulator*.
 
 ## scanWithSeed
 Same as *Scan* in Interactive Extensions.
 
 * scanWithSeed(T seed, T accumulator(T, T))  
-    *accumulator* is called with accumulated value and each element and returns new accumulated value.  
+    Almost the same as *scan* but *seed* can be specified.  
     *seed* is used as initial accumulated value.  
     ```javascript
     Enumerable.from("abcd").scanWithSeed("", "_ + _2"); // => ["a", "ab", "abc", "abcd"]
     ```
 
-* scanWithSeed(T seed, T accumulator(T, T, Args\*), Args\*)  
+* scanWithSeed(T seed, T accumulator(T, T, args\*), args\*)  
     All arguments are passed to *accumulator*.
 
 # Concatenating Queries
 ## startsWith
 Same as *StartWith* in Interactive Extensions.
 
+* startWith(values\*)  
+    Insert specified values at the head of sequence  
+    ```javascript
+    Enumerable.from([1,2,3]).startWith(-1,0); // => [-1,0,1,2,3]
+    ```
+
 ## concat
 Same as *Concat* in LINQ to Objects.
+
+* concat(T\[\] second)  
+    Concatenate specified sequence.  
+    ```javascript
+    Enumerable.from([1,2,3]).concat([4,5]); // => [1,2,3,4,5]
+    ```
 
 ## zip
 Same as *Zip* in LINQ to Objects.
 
+* zip(TSecond\[\] second, TResult resultSelector(T, TSecond))  
+    Merge specified sequence.  
+    *resultSelector* is called with two elements - former is in sequence itself and latter is in specified sequence - and returns merged new element.  
+    If the length of two elements differ, the extra elements in longer sequence are ignored.  
+    ```javascript
+    Enumerable.from([1,2,3]).zip([4,5,6], "[_, _2]"); // => [[1,4], [2, 5], [3,6]]
+    Enumerable.from([1,2,3]).zip([4,5], "[_, _2]"); // => [[1,4], [2, 5]]
+    ```
+
+* zip(TSecond\[\] second, TResult resultSelector(T, TSecond, args\*), args\*)  
+    All arguments are passed to *resultSelector*.
+
 ## defaultIfEmpty
 Same as *DefaultIfEmpty* in LINQ to Objects.
+
+* defaultIfEmpty(T defualtValue)  
+    Only when the sequence is empty, insert defaultValue.  
+    ```javascript
+    Enumerable.from([1,2,3]).defaultIfEmpty("def"); // => [1,2,3]
+    Enumerable.empty().defaultIfEmpty("def"); // => ["def"]
+    ```
 
 # Join Queries
 ## innerJoin
