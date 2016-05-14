@@ -1,1 +1,3 @@
-Welcome to the linq.tjs wiki!
+#Table of Contents
+* [[Query Functions|Query-Functions]]
+* [[Static Functions|Static-Functions]]
