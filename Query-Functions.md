@@ -1,6 +1,5 @@
-# Query Functions
-## Restriction
-### where
+# Restriction
+## where
 * where(bool predicate(T))
     ```javascript
     Enumerable.from([10,20,30]).where("_ <= 20"); // => [10, 20]
@@ -13,14 +12,14 @@
 
 * where(bool predicate(T, int, Args\*), Args\*)
 
-### distinct
-### skip
-### skipWhile
-### take
-### takeWhile
+## distinct
+## skip
+## skipWhile
+## take
+## takeWhile
 
-## Projection
-### select
+# Projection
+## select
 * select(T2 selector(T))
     ```javascript
     Enumerable.from([10,20,30]).select("_ * 2"); // => [20, 40, 60]
@@ -33,7 +32,7 @@
 
 * select(T2 selector(T, int, Args\*), Args\*)
 
-### selectMany
+## selectMany
 * selectMany(T2\[\] collectionSelector(T))
     ```javascript
     Enumerable.from([[10,20,30], [1,2]]).selectMany("_"); // => [10, 20, 30, 1, 2]
@@ -59,72 +58,72 @@
 
 * selectMany(T2\[\](T, int, Args\*) collectionSelector, T3 resultSelector(T, T2, Args\*), Args\*)
 
-### scan
-### scanWithSeed
+## scan
+## scanWithSeed
 
-## Concatenation
-### startWith
-### concat
-### zip
-### defaultIfEmpty
+# Concatenation
+## startWith
+## concat
+## zip
+## defaultIfEmpty
 
-## Join
-### innerJoin
-### outerJoin
-### groupJoin
+# Join
+## innerJoin
+## outerJoin
+## groupJoin
 
 ## Grouping
-### groupBy
-### buffer
+## groupBy
+## buffer
 
-## Set operation
-### union
-### intersect
-### except
+# Set operation
+## union
+## intersect
+## except
 
-## Sort
-### orderBy
-### orderByDescending
-### thenBy
-### thenByDescending
-### reverse
+# Sort
+## orderBy
+## orderByDescending
+## thenBy
+## thenByDescending
+## reverse
 
-## Element acquisition
-### elementAt
-### elementAtOrDefault
-### first
-### firstOrDefault
-### last
-### lastOrDefault
-### single
-### singleOrDefault
+# Element acquisition
+## elementAt
+## elementAtOrDefault
+## first
+## firstOrDefault
+## last
+## lastOrDefault
+## single
+## singleOrDefault
 
-## Aggregation
-### count
-### aggregate
-### aggregateWithSeed
-### average
-### max
-### min
-### sum
+# Aggregation
+## count
+## aggregate
+## aggregateWithSeed
+## average
+## max
+## min
+## sum
 
-## Judgement
-### indexOf
-### isEmpty
-### any
-### all
-### contains
-### sequenceEqual
+# Judgement
+## indexOf
+## isEmpty
+## any
+## all
+## contains
+## sequenceEqual
 
-## Conversion
-### toArray
-### toString
-### toDictionary
-### toLookup
+# Conversion
+## toArray
+## toString
+## toDictionary
+## toLookup
 
-## Other
-### forEach
+# Other
+## forEach
 
-## Debug
-### trace
-### force
+# Debug
+## trace
+## force
