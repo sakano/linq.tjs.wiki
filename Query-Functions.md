@@ -1,51 +1,121 @@
-# Restriction Query
+# Filtering Queries
 ## where
-* where(bool predicate(T))
+Same as *Where* in LINQ to Objects.
+
+* where(bool predicate(T))  
+    Filter elements based on the *predicate*.  
+    *predicate* is called with each element. The elements is filtered if it returns false.  
     ```javascript
     Enumerable.from([10,20,30]).where("_ <= 20"); // => [10, 20]
     ```
 
-* where(bool predicate(T, int))
-    ```javascript
-    Enumerable.from([10,20,30]).where("_2 > 1"); // => [30]
-    ```
+* where(bool predicate(T, int))  
+    *predicate* can take index as 2nd argument.
 
-* where(bool predicate(T, int, Args\*), Args\*)
+* where(bool predicate(T, int, Args\*), Args\*)  
+    All arguments are passed to *predicate*.
 
 ## distinct
-## skip
-## skipWhile
-## take
-## takeWhile
+Same as *Distinct* in LINQ to Objects.
 
-# Projection Query
+* distinct()  
+    Remove all duplicated elements.  
+    ```javascript
+    Enumerable.from([1,1,2,2.0,3]).distinct(); // => [1,2,2.0,3]
+    ```
+
+* distinct(string keySelector(T))  
+    *keySelector* is called with each element and returns string which is used to compare elements.  
+    ```javascript
+    Enumerable.from(1,1,2,2.0,3).distinct("(string)_"); // => [1,2,3]
+    ```
+
+* distinct(T2 keySelector(T, Args\*), Args\*)  
+    All arguments are passed to *keySelector*.
+
+## skip
+Same as *Skip* in LINQ to Objects.
+
+* skip(int count)  
+    Skip the specified number of elements.  
+    ```javascript
+    Enumerable.from(1,2,3,4).skip(2); // => [3,4]
+    ```
+
+## skipWhile
+Same as *SkipWhile* in LINQ to Objects.
+
+* skipWhile(bool predicate(T))  
+    Skip elements while *predicate* returns false.  
+    *predicate* is called with each element.  
+    ```javascript
+    Enumerable.from(1,2,3,4).skipWhile("_ != 3"); // => [3,4]
+    ```
+
+* skipWhile(bool predicate(T, int))  
+    *predicate* can take index as 2nd argument.
+
+* skipWhile(bool predicate(T, int, Args\*), Args\*)  
+    All arguments are passed to *predicate*.
+
+## take
+Same as *Take* in LINQ to Objects.
+
+* take(int count)  
+    Take only the specified number of elements. The left elements are ignored.  
+    ```javascript
+    Enumerable.from(1,2,3,4).take(2); // => [1,2]
+    ```
+
+## takeWhile
+Same as *TakeWhile* in LINQ to Objects.
+
+* takeWhile(bool predicate(T))  
+    Take elements while *predicate* returns true.  
+    *predicate* is called with each element.  
+    ```javascript
+    Enumerable.from(1,2,3,4).takeWhile("_ != 3"); // => [1, 2]
+    ```
+
+* takeWhile(bool predicate(T, int))  
+    *predicate* can take index as 2nd argument.
+
+* takeWhile(bool predicate(T, int, Args\*), Args\*)  
+    All arguments are passed to *predicate*.
+
+# Projection Queries
 ## select
-* select(T2 selector(T))
+Same as *Select* in LINQ to Objects.
+
+* select(T2 selector(T))  
+    Transform each element.  
+    *selector* is called with each element and returns transformed new element.  
     ```javascript
     Enumerable.from([10,20,30]).select("_ * 2"); // => [20, 40, 60]
     ```
 
-* select(T2 selector(T, int))
-    ```javascript
-    Enumerable.from([10,20,30]).select("_2 + ':' + _"); // => ["0:10", "1:20", "2:30"]
-    ```
+* select(T2 selector(T, int))  
+    *selector* can take index as 2nd argument.
 
-* select(T2 selector(T, int, Args\*), Args\*)
+* select(T2 selector(T, int, Args\*), Args\*)  
+    All arguments are passed to *selector*.
 
 ## selectMany
-* selectMany(T2\[\] collectionSelector(T))
+Same as *SelectMany* in LINQ to Objects.
+
+* selectMany(T2\[\] collectionSelector(T))  
+    Flatten each sequences which *collectionSelector* returns.  
+    *collectionSelector* is called with each element and returns sequence which will be flattened.  
     ```javascript
     Enumerable.from([[10,20,30], [1,2]]).selectMany("_"); // => [10, 20, 30, 1, 2]
     ```
 
-* selectMany(T2\[\] collectionSelector(T, int))
-    ```javascript
-    Enumerable.from([[10,20,30], [1,2]])
-        .selectMany("_.insert(0, 'index:' + index), _");
-    // => ["index:0", 10, 20, 30, "index:1", 1, 2]
-    ```
+* selectMany(T2\[\] collectionSelector(T, int))  
+    *collectionSelector* can take index as 2nd argument.
 
-* selectMany(T2\[\](T) collectionSelector, T3 resultSelector(T, T2))
+* selectMany(T2\[\] collectionSelector(T), T3 resultSelector(T, T2))  
+    *resultSelector* is called with each element of the sequence which *collectionSelector* returns.  
+    Its 1st argument is the same as *collectionSelector*'s argument and 2nd argument is each element.  
     ```javascript
     Enumerable.from([
             %[ name:"a", data:[1,2] ],
@@ -54,76 +124,167 @@
     // => ["a:1", "a:2", "b:10", "b:20", "b:30"]
     ```
 
-* selectMany(T2\[\](T, int) collectionSelector, T3 resultSelector(T, T2))
+* selectMany(T2\[\] collectionSelector(T, int), T3 resultSelector(T, T2))  
+    *collectionSelector* can take index as 2nd argument.
 
-* selectMany(T2\[\](T, int, Args\*) collectionSelector, T3 resultSelector(T, T2, Args\*), Args\*)
+* selectMany(T2\[\] collectionSelector(T, int, Args\*), T3 resultSelector(T, T2, Args\*), Args\*)  
+    All arguments are passed to *collectionSelector* and *resultSelector*.
 
 ## scan
+Same as *Scan* in Interactive Extensions.
+
+* scan(T accumulator(T, T))  
+    *accumulator* is called with accumulated value and each element and returns new accumulated value.  
+    The first element of sequence is used as initial accumulated value.  
+    ```javascript
+    Enumerable.from("abcd").scan("_ + _2"); // => ["ab", "abc", "abcd"]
+    ```
+
+* scan(T accumulator(T, T, Args\*), Args\*)  
+    All arguments are passed to *accumulator*.
+
 ## scanWithSeed
+Same as *Scan* in Interactive Extensions.
 
-# Concatenation Query
-## startWith
+* scanWithSeed(T seed, T accumulator(T, T))  
+    *accumulator* is called with accumulated value and each element and returns new accumulated value.  
+    *seed* is used as initial accumulated value.  
+    ```javascript
+    Enumerable.from("abcd").scanWithSeed("", "_ + _2"); // => ["a", "ab", "abc", "abcd"]
+    ```
+
+* scanWithSeed(T seed, T accumulator(T, T, Args\*), Args\*)  
+    All arguments are passed to *accumulator*.
+
+# Concatenating Queries
+## startsWith
+Same as *StartWith* in Interactive Extensions.
+
 ## concat
+Same as *Concat* in LINQ to Objects.
+
 ## zip
+Same as *Zip* in LINQ to Objects.
+
 ## defaultIfEmpty
+Same as *DefaultIfEmpty* in LINQ to Objects.
 
-# Join Query
+# Join Queries
 ## innerJoin
-## outerJoin
+Same as *Join* in LINQ to Objects.
+
 ## groupJoin
+Same as *GroupJoin* in LINQ to Objects.
 
-## Grouping
+## outerJoin
+Alias of *groupJoin*
+
+## Grouping Queries
 ## groupBy
+Same as *groupBy* in LINQ to Objects.
+
 ## buffer
+Same as *Buffer* in Interactive Extensions.
 
-# Set operation Query
+# Set Operational Queries
 ## union
+Same as *union* in LINQ to Objects.
+
 ## intersect
+Same as *intersect* in LINQ to Objects.
+
 ## except
+Same as *except* in LINQ to Objects.
 
-# Sort Query
+# Sorting Queries
 ## orderBy
+Same as *orderBy* in LINQ to Objects.
+
 ## orderByDescending
+Same as *orderByDescending* in LINQ to Objects.
+
 ## thenBy
+Same as *thenBy* in LINQ to Objects.
+
 ## thenByDescending
+Same as *thenByDescending* in LINQ to Objects.
+
 ## reverse
+Same as *reverse* in LINQ to Objects.
 
-# Element acquisition Query
+# Element acquisition Queries
 ## elementAt
+Same as *elementAt* in LINQ to Objects.
+
 ## elementAtOrDefault
+Same as *elementAtOrDefault* in LINQ to Objects.
+
 ## first
+Same as *first* in LINQ to Objects.
+
 ## firstOrDefault
+Same as *firstOrDefault* in LINQ to Objects.
+
 ## last
+Same as *last* in LINQ to Objects.
+
 ## lastOrDefault
+Same as *lastOrDefault* in LINQ to Objects.
+
 ## single
+Same as *single* in LINQ to Objects.
+
 ## singleOrDefault
+Same as *singleOrDefault* in LINQ to Objects.
 
-# Aggregation Query
+# Aggregation Queries
 ## count
+Same as *count* in LINQ to Objects.
+
 ## aggregate
+Same as *aggregate* in LINQ to Objects.
+
 ## aggregateWithSeed
+Same as *aggregateWithSeed* in LINQ to Objects.
+
 ## average
+Same as *average* in LINQ to Objects.
+
 ## max
+Same as *max* in LINQ to Objects.
+
 ## min
+Same as *min* in LINQ to Objects.
+
 ## sum
+Same as *sum* in LINQ to Objects.
 
-# Judgement Query
-## indexOf
+# Judgement Queries
 ## isEmpty
-## any
-## all
-## contains
-## sequenceEqual
+Same as *isEmpty* in LINQ to Objects.
 
-# Conversion Query
+## any
+Same as *any* in LINQ to Objects.
+
+## all
+Same as *all* in LINQ to Objects.
+
+## contains
+Same as *contains* in LINQ to Objects.
+
+## indexOf
+Same as *indexOf* in linq.js.
+
+## sequenceEqual
+Same as *sequenceEqual* in LINQ to Objects.
+
+# Conversion Queries
 ## toArray
 ## toString
 ## toDictionary
 ## toLookup
 
-# Other Query
+# Action Queries
 ## forEach
-
-# Debug Query
 ## trace
 ## force
