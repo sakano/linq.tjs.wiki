@@ -1,4 +1,4 @@
-# Restriction
+# Restriction Query
 ## where
 * where(bool predicate(T))
     ```javascript
@@ -18,7 +18,7 @@
 ## take
 ## takeWhile
 
-# Projection
+# Projection Query
 ## select
 * select(T2 selector(T))
     ```javascript
@@ -61,13 +61,13 @@
 ## scan
 ## scanWithSeed
 
-# Concatenation
+# Concatenation Query
 ## startWith
 ## concat
 ## zip
 ## defaultIfEmpty
 
-# Join
+# Join Query
 ## innerJoin
 ## outerJoin
 ## groupJoin
@@ -76,19 +76,19 @@
 ## groupBy
 ## buffer
 
-# Set operation
+# Set operation Query
 ## union
 ## intersect
 ## except
 
-# Sort
+# Sort Query
 ## orderBy
 ## orderByDescending
 ## thenBy
 ## thenByDescending
 ## reverse
 
-# Element acquisition
+# Element acquisition Query
 ## elementAt
 ## elementAtOrDefault
 ## first
@@ -98,7 +98,7 @@
 ## single
 ## singleOrDefault
 
-# Aggregation
+# Aggregation Query
 ## count
 ## aggregate
 ## aggregateWithSeed
@@ -107,7 +107,7 @@
 ## min
 ## sum
 
-# Judgement
+# Judgement Query
 ## indexOf
 ## isEmpty
 ## any
@@ -115,15 +115,15 @@
 ## contains
 ## sequenceEqual
 
-# Conversion
+# Conversion Query
 ## toArray
 ## toString
 ## toDictionary
 ## toLookup
 
-# Other
+# Other Query
 ## forEach
 
-# Debug
+# Debug Query
 ## trace
 ## force
