@@ -217,6 +217,23 @@ Same as *DefaultIfEmpty* in LINQ to Objects.
     Enumerable.empty().defaultIfEmpty("def"); // => "def"
     ```
 
+## repeat
+Same as "Repeat" in Interactive Extensions.
+
+* repeat()  
+    Repeat elements infinitly.  
+
+    ```javascript
+    Enumerable.from([1,2,3]).repeat(); // => 1,2,3,1,2,3,1,2,3,...
+    ```
+
+* repeat(count)  
+    Repeat elements specified times.  
+
+    ```javascript
+    Enumerable.from([1,2,3]).repeat(2); // => 1,2,3,1,2,3
+    ```
+
 # Join Queries
 ## innerJoin
 Same as *Join* in LINQ to Objects.
@@ -391,7 +408,7 @@ Same as *OrderBy* in LINQ to Objects.
 
 * orderBy(TKey keySelector(T), int comparer(T, T))  
     *comparer* is called with two keys and returns -1, 0, or 1.  
-    Returning -1 means the 1st argument is smaller than 2nd one.  
+    -1 means the 1st argument is smaller than 2nd one.  
     0 means the 1st and 2nd arguments are equal.  
     1 means the 1st argument is larger than 2nd one.  
 
@@ -408,7 +425,7 @@ Same as *OrderByDescending* in LINQ to Objects.
 
 * orderByDescending(TKey keySelector(T), int comparer(T, T))  
     *comparer* is called with two keys and returns -1, 0, or 1.  
-    Returning -1 means the 1st argument is smaller than 2nd one.  
+    -1 means the 1st argument is smaller than 2nd one.  
     0 means the 1st and 2nd arguments are equal.  
     1 means the 1st argument is larger than 2nd one.  
 
@@ -428,7 +445,7 @@ Same as *ThenBy* in LINQ to Objects.
 
 * thenBy(TKey keySelector(T), int comparer(T, T))  
     *comparer* is called with two keys and returns -1, 0, or 1.  
-    Returning -1 means the 1st argument is smaller than 2nd one.  
+    -1 means the 1st argument is smaller than 2nd one.  
     0 means the 1st and 2nd arguments are equal.  
     1 means the 1st argument is larger than 2nd one.  
 
@@ -448,7 +465,7 @@ Same as *ThenByDescending* in LINQ to Objects.
 
 * thenByDescending(TKey keySelector(T), int comparer(T, T))  
     *comparer* is called with two keys and returns -1, 0, or 1.  
-    Returning -1 means the 1st argument is smaller than 2nd one.  
+    -1 means the 1st argument is smaller than 2nd one.  
     0 means the 1st and 2nd arguments are equal.  
     1 means the 1st argument is larger than 2nd one.  
 
