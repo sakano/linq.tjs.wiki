@@ -644,23 +644,149 @@ Same as *SingleOrDefault* in LINQ to Objects.
 ## count
 Same as *Count* in LINQ to Objects.
 
+* count()  
+    Return the number of elements.  
+
+    ```javascript
+    Enumerable.from([1,2,3]).count(); // => 3
+    ```
+
+* count(bool predicate(T))  
+    Return the number of elements which the *predicate returns true with.  
+    *predicate* is called with each element.  
+
+    ```javascript
+    Enumerable.from([-1,0,1,2]).count("_ > 0"); // => 2
+    ```
+
+* count(bool predicate(T, args\*), args\*)  
+    All arguments are passed to *predicate*.  
+
 ## aggregate
 Same as *Aggregate* in LINQ to Objects.
+
+* aggregate(T2 accumulator(T2, T))  
+    Accumulate elements by the specified *accumulator*.  
+    The 1st argument of *accumulator* is the accumulated value returned by itself.  
+    The 2nd argument is each element to accumulate.  
+    For the first call, the first element is passed as 1st argument.  
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).aggregate("_ * _2"); // => 24
+    ```
+
+* aggregate(T2 accumulator(T2, T), TResult resultSelector(T2))  
+    *resultSelector* is called with the final accumulated value and returns a result.    
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).aggregate("_ * _2", "_ * -1"); // => -24
+    ```
+
+* aggregate(T2 accumulator(T2, T, args\*), TResult resultSelector(T2, args\*), args\*)  
+    All arguments are passed to *accumulator* and *resultSelector*.  
 
 ## aggregateWithSeed
 Same as *AggregateWithSeed* in LINQ to Objects.
 
+* aggregateWithSeed(T seed, T2 accumulator(T2, T))  
+    Accumulate elements by the specified *accumulator*.  
+    The 1st argument of *accumulator* is the accumulated value returned by itself.  
+    The 2nd argument is each element to accumulate.  
+    For the first call, *seed* is passed as 1st argument.  
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).aggregateWithSeed(5, "_ * _2"); // => 120
+    ```
+
+* aggregateWithSeed(T seed, T2 accumulator(T2, T), TResult resultSelector(T2))  
+    *resultSelector* is called with the final accumulated value and returns a result.    
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).aggregateWithSeed(5, "_ * _2", "_ * -1"); // => -120
+    ```
+
+* aggregateWithSeed(T seed, T2 accumulator(T2, T, args\*), TResult resultSelector(T2, args\*), args\*)  
+    All arguments are passed to *accumulator* and *resultSelector*.  
+
 ## average
 Same as *Average* in LINQ to Objects.
+
+* average()
+    Returns the average of all elements.
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).average(); // => 2.5
+    ```
+
+* average(T2 selector(T))
+    *selector* is called with each element and transforms the element.
+
+    ```javascript
+    Enumerable.from(["a", "bc", "def"]).average("_.length"); // => 2
+    ```
+
+* average(T2 selector(T, args\*), args\*)  
+    All arguments are passed to *selector*.
 
 ## max
 Same as *Max* in LINQ to Objects.
 
+* max()
+    Returns the max value of all elements.
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).max(); // => 4
+    ```
+
+* max(T2 selector(T))
+    *selector* is called with each element and transforms the element.
+
+    ```javascript
+    Enumerable.from(["a", "bc", "def"]).max("_.length"); // => 3
+    ```
+
+* max(T2 selector(T, args\*), args\*)  
+    All arguments are passed to *selector*.
+
 ## min
 Same as *Min* in LINQ to Objects.
 
+* min()
+    Returns the max value of all elements.
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).min(); // => 1
+    ```
+
+* min(T2 selector(T))
+    *selector* is called with each element and transforms the element.
+
+    ```javascript
+    Enumerable.from(["a", "bc", "def"]).min("_.length"); // => 1
+    ```
+
+* min(T2 selector(T, args\*), args\*)  
+    All arguments are passed to *selector*.
+
 ## sum
 Same as *Sum* in LINQ to Objects.
+
+* sum()
+    Returns the sum of all elements.
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).sum(); // => 10
+    ```
+
+* sum(T2 selector(T))
+    *selector* is called with each element and transforms the element.
+
+    ```javascript
+    Enumerable.from(["a", "bc", "def"]).sum("_.length"); // => 6
+    ```
+
+* sum(T2 selector(T, args\*), args\*)  
+    All arguments are passed to *selector*.
 
 # Judgement Queries
 ## isEmpty
