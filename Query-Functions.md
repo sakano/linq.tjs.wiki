@@ -305,7 +305,7 @@ Same as *GroupBy* in LINQ to Objects.
     // => "odd:2,4", "even:1,3,5
     ```
 
-* groupBy(String keySelector(T), TElement elementSelector(T), TResult resultSelector(String,　TElement\[\]))  
+* groupBy(String keySelector(T), TElement elementSelector(T), TResult resultSelector(String,ã€€TElement\[\]))  
     *resultSelector* is called with each key returned by *keySelector* and sequence of matching elements returned by *elementSelector*.  
     *resultSelector* returns the result value.  
 
@@ -315,7 +315,7 @@ Same as *GroupBy* in LINQ to Objects.
         // => "odd:2,4", "even:1,3,5
         ```
 
-* groupBy(String keySelector(T, args\*), TElement elementSelector(T, args\*), TResult resultSelector(String,　TElement\[\], args\*), args\*)  
+* groupBy(String keySelector(T, args\*), TElement elementSelector(T, args\*), TResult resultSelector(String,ã€€TElement\[\], args\*), args\*)  
     All arguments are passed to *keySelector*, *elementSelector*, and *resultSelector*.  
 
 ## buffer
@@ -472,8 +472,8 @@ Same as *ThenByDescending* in LINQ to Objects.
 ## reverse
 Same as *Reverse* in LINQ to Objects.
 
-* reverse()
-    Reverse the order of the elements.
+* reverse()  
+    Reverse the order of the elements.  
 
     ```javascript
     Enumerable.from("abcde").reverse(); // => "e","d","c","b","a"
@@ -483,26 +483,162 @@ Same as *Reverse* in LINQ to Objects.
 ## elementAt
 Same as *ElementAt* in LINQ to Objects.
 
+* elementAt(int index)  
+    Return element at the specified *index*.  
+    If the index is out of range, an exception is thrown.  
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).elementAt(2); // => 3
+    ```
+
 ## elementAtOrDefault
 Same as *ElementAtOrDefault* in LINQ to Objects.
+
+* elementAtOrDefault(int index, T defaultValue)  
+    Return element at the specified *index*.  
+    If the index is out of range, *defaultValue* is returned.  
+
+    ```javascript
+    Enumerable.from([1,2,3,4]).elementAtOrDefault(10, 0); // => 0
+    ```
 
 ## first
 Same as *First* in LINQ to Objects.
 
+* first()  
+    Return the first element.  
+    If there is no element, an exception is throwns.  
+
+    ```javascript
+    Enumerable.from([-2,-1,0,1,2]).first(); // => -2
+    ```
+
+* first(bool predicate(T))  
+    Return the first element which the *predicate* returns true with.  
+    *predicate* is called with each element.  
+    If no element meets the condition, an exception is thrown.  
+
+    ```javascript
+    Enumerable.from([-2,-1,0,1,2]).first("_ > 0"); // => 1
+    ```
+
+* first(bool predicate(T, args\*), args\*)  
+    All arguments are passed to *predicate*.  
+
 ## firstOrDefault
 Same as *FirstOrDefault* in LINQ to Objects.
+
+* firstOrDefault(T defaultValue)  
+    Return the first element.  
+    If there is no element, *defaultValue* is returned.   
+
+    ```javascript
+    Enumerable.from([]).firstOrDefault(1); // => 1
+    ```
+
+* firstOrDefault(T defaultValue, bool predicate(T))  
+    Return the first element which the *predicate* returns true with.  
+    *predicate* is called with each element.  
+    If no element meets the condition, *defaultValue* is returned.
+
+    ```javascript
+    Enumerable.from([-2,-1,0]).firstOrDefault(10, "_ > 0"); // => 10
+    ```
+
+* firstOrDefault(T defaultValue, bool predicate(T, args\*), args\*)  
+    All arguments are passed to *predicate*.  
 
 ## last
 Same as *Last* in LINQ to Objects.
 
+* last()  
+    Return the last element.  
+    If there is no element, an exception is throwns.  
+
+    ```javascript
+    Enumerable.from([0,1,2]).last(); // => 2
+    ```
+
+* last(bool predicate(T))  
+    Return the last element which the *predicate* returns true with.  
+    *predicate* is called with each element.  
+    If no element meets the condition, an exception is thrown.  
+
+    ```javascript
+    Enumerable.from([2,1,0,-1,-2]).last("_ > 0"); // => 1
+    ```
+
+* last(bool predicate(T, args\*), args\*)  
+    All arguments are passed to *predicate*.  
+
 ## lastOrDefault
 Same as *LastOrDefault* in LINQ to Objects.
+
+* lastOrDefault(T defaultValue)  
+    Return the last element.  
+    If there is no element, *defaultValue* is returned.   
+
+    ```javascript
+    Enumerable.from([]).lastOrDefault(1); // => 1
+    ```
+
+* lastOrDefault(T defaultValue, bool predicate(T))  
+    Return the last element which the *predicate* returns true with.  
+    *predicate* is called with each element.  
+    If no element meets the condition, *defaultValue* is returned.
+
+    ```javascript
+    Enumerable.from([-2,-1,0]).lastOrDefault(10, "_ > 0"); // => 10
+    ```
+
+* lastOrDefault(T defaultValue, bool predicate(T, args\*), args\*)  
+    All arguments are passed to *predicate*.  
 
 ## single
 Same as *Single* in LINQ to Objects.
 
+* single()  
+    Return the only element.  
+    If the number of element is not one, an exception is thrown.  
+
+    ```javascript
+    Enumerable.from([0]).single(); // => 0
+    ```
+
+* single(bool predicate(T))  
+    Return the only element which the *predicate* returns true with.  
+    *predicate* is called with each element.  
+    If the number of element is not one, an exception is thrown.  
+
+    ```javascript
+    Enumerable.from([1,0,-1]).single("_ > 0"); // => 1
+    ```
+
+* single(bool predicate(T, args\*), args\*)  
+    All arguments are passed to *predicate*.  
+
 ## singleOrDefault
 Same as *SingleOrDefault* in LINQ to Objects.
+
+* singleOrDefault(T defaultValue)  
+    Return the only element.  
+    If there is no element, *defaultValue* is returned.   
+
+    ```javascript
+    Enumerable.from([]).singleOrDefault(1); // => 1
+    ```
+
+* singleOrDefault(T defaultValue, bool predicate(T))  
+    Return the only element which the *predicate* returns true with.  
+    *predicate* is called with each element.  
+    If no element meets the condition, *defaultValue* is returned.
+
+    ```javascript
+    Enumerable.from([-2,-1,0]).singleOrDefault(10, "_ > 0"); // => 10
+    ```
+
+* singleOrDefault(T defaultValue, bool predicate(T, args\*), args\*)  
+    All arguments are passed to *predicate*.  
 
 # Aggregation Queries
 ## count
