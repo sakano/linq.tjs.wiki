@@ -974,11 +974,18 @@ Same as "ToLookup" in LINQ to Objects.
 
 # Action Queries
 ## forEach
-Same as "ForEach" in Interactive Extensions.
+Same as *ForEach* in Interactive Extensions.
 
 * forEach(bool callback(T))  
     Enumerates all the elements and invokes the *callback* for each element.  
     If the *callback* returns false, all the subsequent elements are ignored.  
+    the corresponding array element.  
+
+    ```javascript
+    Enumerable.from([1,2,3]).forEach(function(x) {
+        System.inform(x); // <= 1, 2, 3
+    });
+    ```
 
 * forEach(bool callback(T, int))  
     *callback* can take an index as 2nd argument.  
@@ -987,13 +994,13 @@ Same as "ForEach" in Interactive Extensions.
     All arguments are passed to *callback*.  
 
 ## do
-Same as "Do" in Interactive Extensions.
+Same as *Do* in Interactive Extensions.
 
 * do(void callback(T))  
     Invokes the *callback* for each elements.  
 
     ```javascript
-    Enumerable.from([1,2,3]).do("Debug.message(_)") // => 1,2,3
+    Enumerable.from([1,2,3]).do("Debug.message(_)"); // => 1,2,3
     ```
 
 * do(void callback(T, int))  
@@ -1003,10 +1010,14 @@ Same as "Do" in Interactive Extensions.
     All arguments are passed to *callback*.  
 
 ## trace
-Same as "Trace" in linq.js.
+Same as *Trace* in linq.js.
 
 * trace()  
     Outputs all the elements by Debug.message.  
+
+    ```javascript
+    Enumerable.from([1,2,3]).trace(); // => 1,2,3
+    ```
 
 * trace(void logger(T))  
     *logger* is called with each element.  
@@ -1018,7 +1029,11 @@ Same as "Trace" in linq.js.
     All arguments are passed to *logger*.  
 
 ## force
-Same as "Force" in linq.js.
+Same as *Force* in linq.js.
 
 * force()  
     Enumerates all the elements and ignores all exceptions.  
+
+    ```javascript
+    Enumerable.from([1,2,3]).trace().force(); // 1,2,3 is outputted
+    ```
