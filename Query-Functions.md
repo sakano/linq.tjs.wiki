@@ -944,7 +944,8 @@ Same as "ToDictionary" in LINQ to Objects.
     *elementSelector* is called with each element and returns the corresponding dictionary element.  
 
     ```javascript
-    Enumerable.from(["a","bc","def"]).toDictionary("_", "_.length"); // => %[a:1, bc:2, def:3]
+    Enumerable.from(["a","bc","def"]).toDictionary("_", "_.length");
+        // => %[a:1, bc:2, def:3]
     ```
 
 * toDictionary(String keySelector(T, args\*), TElement elementSelector(T, args\*), args\*)  
