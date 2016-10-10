@@ -170,7 +170,7 @@ Same as *Scan* in Interactive Extensions.
     All arguments are passed to *accumulator*.  
 
 # Concatenating Queries
-## startsWith
+## startWith
 Same as *StartWith* in Interactive Extensions.
 
 * startWith(values\*)  
